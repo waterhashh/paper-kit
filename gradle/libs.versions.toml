@@ -1,0 +1,18 @@
+[versions]
+kotlin = "2.1.0"
+paper = "1.21.11-R0.1-SNAPSHOT"
+koin = "4.0.0"
+kaml = "0.67.0"
+shadow = "8.3.5"
+run-paper = "2.3.1"
+
+[libraries]
+paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }
+koin-core = { module = "io.insert-koin:koin-core", version.ref = "koin" }
+kaml = { module = "com.charleskorn.kaml:kaml", version.ref = "kaml" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
+run-paper = { id = "xyz.jpenilla.run-paper", version.ref = "run-paper" }
