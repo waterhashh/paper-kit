@@ -4,4 +4,4 @@ plugins {
 
 rootProject.name = "paper-kit"
 
-include("core")
+include("core", "example")

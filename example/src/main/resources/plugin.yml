@@ -1,0 +1,17 @@
+name: PaperKitDemo
+version: '${version}'
+main: dev.waterhashh.paperkit.demo.DemoPlugin
+api-version: '1.21'
+author: waterhashh
+description: Starter kits, built on paper-kit
+
+libraries:
+  - org.jetbrains.kotlin:kotlin-stdlib:${kotlin}
+  - io.insert-koin:koin-core-jvm:${koin}
+  - com.charleskorn.kaml:kaml-jvm:${kaml}
+
+permissions:
+  paperkit.demo.give:
+    default: op
+  paperkit.demo.reload:
+    default: op
