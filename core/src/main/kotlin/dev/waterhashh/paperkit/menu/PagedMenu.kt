@@ -40,6 +40,9 @@ class PagedMenu<T>(
     var previousIcon: ItemStack = item(Material.ARROW) { name("<yellow>Previous page") }
     var nextIcon: ItemStack = item(Material.ARROW) { name("<yellow>Next page") }
 
+    /** Shown on arrow slots when there is nowhere to go, e.g. the border pane. */
+    var navFiller: ItemStack? = null
+
     fun show(page: Int) {
         this.page = page.coerceIn(0, pages - 1)
         render()
@@ -59,7 +62,12 @@ class PagedMenu<T>(
 
         val previousSlot = size - 6
         val nextSlot = size - 4
-        if (page > 0) set(previousSlot, previousIcon) { show(page - 1) } else clear(previousSlot)
-        if (page < pages - 1) set(nextSlot, nextIcon) { show(page + 1) } else clear(nextSlot)
+        if (page > 0) set(previousSlot, previousIcon) { show(page - 1) } else idle(previousSlot)
+        if (page < pages - 1) set(nextSlot, nextIcon) { show(page + 1) } else idle(nextSlot)
+    }
+
+    private fun idle(slot: Int) {
+        val filler = navFiller
+        if (filler != null) set(slot, filler) else clear(slot)
     }
 }
