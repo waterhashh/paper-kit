@@ -1,5 +1,6 @@
 package dev.waterhashh.paperkit
 
+import dev.waterhashh.paperkit.command.CommandRegistry
 import org.bukkit.plugin.Plugin
 import org.bukkit.plugin.java.JavaPlugin
 import org.koin.core.Koin
@@ -22,6 +23,9 @@ abstract class KitPlugin : JavaPlugin() {
     val koin: Koin
         get() = checkNotNull(app) { "$name is not enabled" }.koin
 
+    lateinit var commands: CommandRegistry
+        private set
+
     protected open fun modules(): List<Module> = emptyList()
 
     protected open fun enable() {}
@@ -34,6 +38,7 @@ abstract class KitPlugin : JavaPlugin() {
         }
         val all = listOf(self) + modules()
         app = koinApplication { modules(all) }
+        commands = CommandRegistry(this)
         enable()
     }
 
@@ -41,6 +46,7 @@ abstract class KitPlugin : JavaPlugin() {
         try {
             disable()
         } finally {
+            if (::commands.isInitialized) commands.unregisterAll()
             app?.close()
             app = null
         }
