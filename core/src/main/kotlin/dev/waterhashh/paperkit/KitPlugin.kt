@@ -1,6 +1,7 @@
 package dev.waterhashh.paperkit
 
 import dev.waterhashh.paperkit.command.CommandRegistry
+import dev.waterhashh.paperkit.menu.MenuListener
 import org.bukkit.plugin.Plugin
 import org.bukkit.plugin.java.JavaPlugin
 import org.koin.core.Koin
@@ -39,6 +40,7 @@ abstract class KitPlugin : JavaPlugin() {
         val all = listOf(self) + modules()
         app = koinApplication { modules(all) }
         commands = CommandRegistry(this)
+        MenuListener.register(this)
         enable()
     }
 
@@ -46,6 +48,7 @@ abstract class KitPlugin : JavaPlugin() {
         try {
             disable()
         } finally {
+            MenuListener.closeAll(this)
             if (::commands.isInitialized) commands.unregisterAll()
             app?.close()
             app = null
